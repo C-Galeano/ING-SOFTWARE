@@ -1,6 +1,7 @@
 package com.example.demo.MODEL;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 
@@ -20,6 +21,7 @@ public class Libro {
     private String autor;
 
     @Column(name = "anio-publicacion", nullable = false)
+    @JsonProperty("aniopublicacion")
     private int AnioPublicacion;
 
     // OPTIONAL - libros siempre deben tener una categoria
@@ -66,10 +68,12 @@ public class Libro {
         this.autor = autor;
     }
 
+    @JsonProperty("aniopublicacion")
     public int getAnioPublicacion() {
         return AnioPublicacion;
     }
 
+    @JsonProperty("aniopublicacion")
     public void setAnioPublicacion(int anioPublicacion) {
         AnioPublicacion = anioPublicacion;
     }
